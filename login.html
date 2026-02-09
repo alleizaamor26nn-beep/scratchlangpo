@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AI TESDA LMS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="nav-brand">
+                    <img src="ai.png" alt="Logo" class="logo-img">
+                    <span class="brand-text home-link" onclick="window.location.href='index.html#hero'">
+                        AI TESDA LMS
+                    </span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html#hero">Home</a>
+                    <a href="index.html#trust">About</a>
+                    <a href="index.html#courses">Courses</a>
+                    <a href="index.html#footer">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-page-container">
+        <div class="login-content-wrapper container" id="container">
+            
+            <div class="form-container sign-up-container">
+                <form action="#" class="auth-form">
+                    <img src="ai.png" alt="AI Logo" class="auth-logo small">
+                    <h2>Create Account</h2>
+                    <div class="social-container">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                    </div>
+                    <span>or use your details for registration</span>
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit" class="login-submit-btn">SIGN UP</button>
+                </form>
+            </div>
+
+            <div class="form-container sign-in-container">
+                <form action="#" class="auth-form">
+                    <img src="ai.png" alt="AI Logo" class="auth-logo small">
+                    <h2>Log in</h2>
+                    <div class="social-container">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                    </div>
+                    <span>Enter your credentials</span>
+                    <input type="text" placeholder="Username" required>
+                    <input type="password" placeholder="Password" required>
+                    <a href="#" class="forgot-pass">Forgot Password?</a>
+                    <button type="submit" class="login-submit-btn">LOG IN</button>
+                    <p class="guest-text">Don't have an account? <a href="guest.html" style="color: #0081a7; font-weight: bold;">Explore as Guest</a></p>
+                </form>
+            </div>
+
+            <div class="overlay-container">
+                <div class="overlay">
+                    <div class="overlay-panel overlay-left">
+                        <h1>WELCOME BACK!</h1>
+                        <p>To keep connected with us, please login with your account.</p>
+                        <button class="ghost" id="signIn">LOG IN</button>
+                    </div>
+                    <div class="overlay-panel overlay-right">
+                        <h1>HELLO, FRIEND!</h1>
+                        <p>Enter your personal details and start your journey with AI TESDA LMS.</p>
+                        <button class="ghost" id="signUp">SIGN UP</button>
+                    </div>
+                </div>
+            </div>
+
+        </div> 
+    </div>
+
+    <script>
+        const signUpButton = document.getElementById('signUp');
+        const signInButton = document.getElementById('signIn');
+        const container = document.getElementById('container');
+
+        signUpButton.addEventListener('click', () => {
+            container.classList.add("right-panel-active");
+        });
+
+        signInButton.addEventListener('click', () => {
+            container.classList.remove("right-panel-active");
+        });
+    </script>
+</body>
+</html>
