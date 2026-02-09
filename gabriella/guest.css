@@ -1,0 +1,506 @@
+/* ================================
+   Root Variables
+================================ */
+:root {
+    /* Brand Colors from your Index */
+    --color-primary: #0F766E;
+    --color-primary-light: #14B8A6;
+    --color-secondary: #F59E0B;
+    
+    /* Your Specific Nav & Button Gradient */
+    --gradient-nav: linear-gradient(135deg, #436e5f 0%, #7ED957 50%, #208900 100%);
+    --gradient-primary: linear-gradient(135deg, #14B8A6 0%, #0F766E 100%);
+    --gradient-secondary: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+
+    /* Event Category Colors (LMS Specific) */
+    --site: #EF4444;      /* Red */
+    --category: #F59E0B;  /* Orange/Amber */
+    --course: #10B981;    /* Green */
+    --group: #8B5CF6;     /* Purple */
+    --user: #3B82F6;      /* Blue */
+
+    /* Index Spacing & Shadows */
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --radius-lg: 0.75rem;
+}
+
+/* ================================
+   Global Reset & Base
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, rgba(251, 190, 36, 0.493) 0%, rgba(115, 255, 21, 0.411) 50%, rgba(255, 255, 255, 0.466) 100%);
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, rgba(251, 190, 36, 0.493) 0%, rgba(115, 255, 21, 0.411) 50%, rgba(255, 255, 255, 0.466) 100%);
+    min-height: 100vh;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    margin: 0;
+    color: var(--color-gray-900);
+}
+
+/* TESDA Logo sa Background ng Body (Watermark) */
+body::before {
+    content: '';
+    position: absolute;
+    top: -30%;    /* Adjusting slightly for better visibility with 800px size */
+    right: -10%;  
+    width: 800px; 
+    height: 800px;
+    background: url('tesda.png') no-repeat center;
+    background-size: contain;
+    opacity: 0.05; 
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* AI Logo sa Background ng Body (Watermark) */
+body::after {
+    content: '';
+    position: absolute;
+    bottom: -15%;
+    left: -15%;
+    width: 800px; 
+    height: 800px;
+    background: url('ai.png') no-repeat center;
+    background-size: contain;
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ================================
+   Navbar
+================================ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    height: 80px;
+    background: var(--gradient-nav);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    color: white;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a.active, .nav-links a:hover {
+    color: var(--primary);
+}
+
+.guest-indicator {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ================================
+   Buttons
+================================ */
+.btn-login {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.btn-icon, .btn-icon-sm {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.btn-icon-sm {
+    font-size: 1.1rem;
+}
+
+.btn-secondary {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+/* ================================
+   Dashboard Layout
+================================ */
+.dashboard-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    gap: 2rem;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    margin-bottom: 2rem;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.content-header h1 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 1.5rem;
+    color: var(--color-primary);
+}
+
+.badge-guest {
+    font-size: 0.7rem;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary-light);
+}
+
+/* ================================
+   Timeline
+================================ */
+.timeline-list {
+    min-height: 100px;
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    border-left: 6px solid #CBD5E1; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: transform 0.3s ease;
+}
+
+.timeline-item:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow-md);
+}
+
+.timeline-controls {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    background: #f1f5f9;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+/* Tabs */
+.tabs-container {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+    overflow-x: auto;
+}
+
+.tabs {
+    display: flex;
+    gap: 1rem;
+    white-space: nowrap;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem 1rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* ================================
+   Calendar
+================================ */
+.calendar-grid-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 1.5rem 0;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+}
+
+.calendar-grid-header div {
+    font-weight: 600;
+    padding: 10px 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.calendar-day {
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #f1f5f9;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.85rem;
+    padding: 4px;
+    position: relative;
+    background: #fff;
+    transition: background 0.2s;
+}
+
+.calendar-day:hover {
+    background: var(--primary-light);
+}
+
+.calendar-day.today {
+    background: rgba(20, 184, 166, 0.1);
+    border: 2px solid var(--color-primary-light);
+}
+
+.day-events-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 4px;
+    gap: 2px;
+}
+
+.event-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.calendar-event-label {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: white;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ================================
+   Drawer
+================================ */
+.drawer {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 350px;
+    height: 100%;
+    background: white;
+    z-index: 2000;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 2.5rem;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+}
+
+.drawer.open {
+    right: 0;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    display: none;
+    z-index: 1500;
+}
+
+.overlay.show {
+    display: block;
+}
+
+.sidebar-group h4 {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.event-keys {
+    list-style: none;
+}
+
+.event-keys li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.key-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.eye-toggle {
+    margin-left: auto;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.hidden { display: none !important; }
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 2rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Event Type Colors */
+.site { background: var(--site); }
+.category { background: var(--category); }
+.course { background: var(--course); }
+.group { background: var(--group); }
+.user { background: var(--user); }
+
+/* ================================
+   Responsive
+================================ */
+@media (max-width: 768px) {
+    .nav-links, .guest-indicator {
+        display: none;
+    }
+
+    .navbar {
+        padding: 0 1rem;
+    }
+
+    .dashboard-container {
+        margin: 1rem auto;
+        padding: 0 1rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tabs-container {
+        margin-bottom: 1rem;
+    }
+}
